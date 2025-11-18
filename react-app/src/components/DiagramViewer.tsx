@@ -17,15 +17,16 @@ function DiagramViewer({ code, theme = 'dark', onHeightChange }: DiagramViewerPr
   const panZoomRef = useRef<SvgPanZoom.Instance | null>(null);
   const [error, setError] = useState('');
   const [isRendering, setIsRendering] = useState(false);
+  const canvasBg = theme === 'light' ? 'var(--ds-surface-sunken, #f7f8f9)' : '#0f1116';
 
   useEffect(() => {
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: 'strict',
       theme: theme === 'light' ? 'default' : 'dark',
-      themeVariables: { background: 'transparent' },
+      themeVariables: { background: canvasBg },
     });
-  }, [theme]);
+  }, [canvasBg, theme]);
 
   useEffect(() => {
     let panZoom: SvgPanZoom.Instance | undefined;
@@ -47,7 +48,7 @@ function DiagramViewer({ code, theme = 'dark', onHeightChange }: DiagramViewerPr
         tpl.innerHTML = svg.trim();
         const svgEl = tpl.content.firstElementChild as SVGElement | null;
         if (!svgEl) throw new Error('Mermaid render returned no SVG element');
-        applySvgAttributes(svgEl);
+        applySvgAttributes(svgEl, canvasBg);
         stageRef.current.replaceChildren(svgEl);
 
         try {
@@ -101,7 +102,7 @@ function DiagramViewer({ code, theme = 'dark', onHeightChange }: DiagramViewerPr
   const controlsDisabled = isRendering || !panZoomRef.current;
 
   return (
-    <div className="diagram-stage" aria-live="polite">
+    <div className="diagram-stage" aria-live="polite" style={{ background: canvasBg }}>
       <div className="diagram-controls" aria-label="Diagram controls">
         <button type="button" onClick={handleZoomIn} disabled={controlsDisabled} title="Zoom in (Ctrl/Cmd +)" aria-label="Zoom in">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -138,7 +139,7 @@ function DiagramViewer({ code, theme = 'dark', onHeightChange }: DiagramViewerPr
           </svg>
         </button>
       </div>
-      <div className="diagram-canvas" ref={stageRef} />
+      <div className="diagram-canvas" ref={stageRef} style={{ background: canvasBg }} />
       {isRendering && <div className="shimmer" />}
       {error && <div className="diagram-error">Mermaid render error: {error}</div>}
     </div>

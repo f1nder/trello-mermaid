@@ -44,7 +44,10 @@ export type MermaidBlock = {
   titleMd: string;
 };
 
-export const applySvgAttributes = (svgEl: SVGElement | null) => {
+export const applySvgAttributes = (
+  svgEl: SVGElement | null,
+  background?: string
+) => {
   if (!svgEl) return;
   svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
   svgEl.setAttribute('width', '100%');
@@ -56,6 +59,9 @@ export const applySvgAttributes = (svgEl: SVGElement | null) => {
   style.width = '100%';
   style.height = '100%';
   style.overflow = 'hidden';
+  if (background) {
+    style.backgroundColor = background;
+  }
 };
 
 export const parseMermaidBlocks = (markdown: string | null | undefined): MermaidBlock[] => {

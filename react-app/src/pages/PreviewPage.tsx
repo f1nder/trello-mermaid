@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import DiagramCard from "../components/DiagramCard";
+import { Stack, xcss } from "@atlaskit/primitives";
 import {
   PREVIEW_DESC,
   parseMermaidBlocks,
@@ -8,9 +9,15 @@ import {
 
 // Use the same description string for both the visible mock card and the parser
 const PREVIEW_CARD_DESC = PREVIEW_DESC.trim();
+const diagramListStyles = xcss({ width: "100%" });
+const THEME_STORAGE_KEY = "trello-mermaid-preview-theme";
 
 function PreviewPage() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "light";
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return stored === "dark" ? "dark" : "light";
+  });
   const diagrams = useMemo<MermaidBlock[]>(
     () => parseMermaidBlocks(PREVIEW_CARD_DESC),
     []
@@ -24,6 +31,11 @@ function PreviewPage() {
       document.body.classList.remove(cls);
       document.body.classList.add("theme-dark");
     };
+  }, [theme]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
   }, [theme]);
 
   const toggleTheme = () => {
@@ -44,7 +56,11 @@ function PreviewPage() {
                 </p>
               </div>
               <div className="preview-actions">
-                <button type="button" className="mod-primary" onClick={toggleTheme}>
+                <button
+                  type="button"
+                  className="mod-primary"
+                  onClick={toggleTheme}
+                >
                   Switch to {theme === "light" ? "Dark" : "Light"} theme
                 </button>
               </div>
@@ -69,7 +85,7 @@ function PreviewPage() {
                 in the description above.
               </p>
 
-              <div className="diagram-list">
+              <Stack xcss={diagramListStyles} className="diagram-list">
                 {diagrams.map((item, idx) => (
                   <DiagramCard
                     key={`${idx}-${item.code.slice(0, 12)}`}
@@ -78,7 +94,7 @@ function PreviewPage() {
                     theme={theme}
                   />
                 ))}
-              </div>
+              </Stack>
             </section>
           </div>
         </div>
