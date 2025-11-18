@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import Button, { IconButton, LinkIconButton } from "@atlaskit/button/new";
 import Heading from "@atlaskit/heading";
 import Link from "@atlaskit/link";
@@ -137,7 +143,6 @@ function DiagramCard({
     return map[diagramType] ?? "#5E6C84";
   }, [diagramType]);
 
-
   const showHoverPreview = () => {
     hoverTimerRef.current = setTimeout(() => setIsHoverPreviewOpen(true), 2000);
   };
@@ -165,11 +170,13 @@ function DiagramCard({
   return (
     <div
       className="diagram-card attachment-like"
-      style={{
-        borderLeftColor: accentColor,
-        boxShadow: `0 2px 6px ${accentColor}33`,
-        "--diagram-accent": accentColor,
-      } as CSSProperties}
+      style={
+        {
+          borderLeftColor: accentColor,
+          boxShadow: `0 2px 6px ${accentColor}33`,
+          "--diagram-accent": accentColor,
+        } as CSSProperties
+      }
     >
       <div className="diagram-item">
         <div className="diagram-info" onMouseLeave={hideHoverPreview}>
@@ -222,7 +229,7 @@ function DiagramCard({
       <div
         {...resizingHeight}
         className="diagram-inline-preview"
-        style={{ marginTop: isExpanded ? "var(--ds-space-150, 12px)" : 0 }}
+        style={{ marginTop: isExpanded ? "var(--ds-space-250, 12px)" : 0 }}
         aria-hidden={!isExpanded}
       >
         {isExpanded && (

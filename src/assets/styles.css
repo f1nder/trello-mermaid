@@ -157,15 +157,12 @@ body {
 .diagram-stage svg {
   max-width: 100%;
   width: 100%;
-  height: auto !important; /* override inline height */
-  min-height: 200px; /* default canvas height */
-  max-height: 200px; /* collapsed max height */
   display: block;
   background: var(--bg);
 }
 
 .diagram-stage.expanded svg {
-  max-height: none;
+  height: 300px;
 }
 
 /* Shimmer loading state (used when iframe is (re)mounted) */
@@ -247,7 +244,7 @@ body {
   padding: 8px;
   border-radius: 4px;
   overflow: auto;
-  max-height: 240px;
+  max-height: 440px;
   border: 1px solid var(--border);
 }
 
